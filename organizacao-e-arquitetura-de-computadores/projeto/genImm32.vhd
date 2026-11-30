@@ -37,7 +37,7 @@ begin
         elsif opcode = "1101111" then
             formato <= UJ_type;
 
-        elsif opcode = "0110111" then
+        elsif (opcode = "0110111") or (opcode = "0010111") then
             formato <= U_type;
 
         else

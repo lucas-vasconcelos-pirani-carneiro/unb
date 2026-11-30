@@ -29,6 +29,8 @@ architecture behavioral of ulaRV is
     constant SGEU_OP : std_logic_vector(3 downto 0) := "1011";
     constant SEQ_OP  : std_logic_vector(3 downto 0) := "1100";
     constant SNE_OP  : std_logic_vector(3 downto 0) := "1101";
+    constant LUI_OP  : std_logic_vector(3 downto 0) := "1110";
+    constant AUIPC_OP: std_logic_vector(3 downto 0) := "1111";
 
     signal a32 : std_logic_vector(WSIZE - 1 downto 0);
 
@@ -110,6 +112,12 @@ begin
                 else
                     a32 <= (others => '0');
                 end if;
+
+            when LUI_OP =>
+                a32 <= B;
+
+            when AUIPC_OP =>
+                a32 <= std_logic_vector(signed(A) + signed(B));
 
             when others =>
                 a32 <= (others => '0');

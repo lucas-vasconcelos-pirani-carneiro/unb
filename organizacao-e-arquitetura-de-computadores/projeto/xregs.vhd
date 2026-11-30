@@ -9,7 +9,9 @@ entity xregs is
 		clk, wren : in  std_logic;
 		rs1, rs2, rd : in  std_logic_vector(4 downto 0);
 		data : in  std_logic_vector(WSIZE - 1 downto 0);
-		ro1, ro2 : out std_logic_vector(WSIZE - 1 downto 0)
+		ro1, ro2 : out std_logic_vector(WSIZE - 1 downto 0);
+		debugAddr : in std_logic_vector(4 downto 0);
+		debugData : out std_logic_vector(WSIZE - 1 downto 0)
 	);
 end xregs;
 
@@ -33,5 +35,8 @@ begin
 
 	ro2 <= (others => '0') when rs2 = "00000" 
 	else registers(to_integer(unsigned(rs2)));
+
+	debugData <= (others => '0') when debugAddr = "00000"
+	else registers(to_integer(unsigned(debugAddr)));
 
 end behavioral;
