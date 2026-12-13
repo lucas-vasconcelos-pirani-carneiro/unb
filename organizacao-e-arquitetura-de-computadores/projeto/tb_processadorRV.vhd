@@ -18,7 +18,7 @@ begin
 
     dut : entity work.processadorRV
         generic map (
-            ARQUIVO_MEMORIA => "memoria_nucleo_imm_professor.hex"
+            ARQUIVO_MEMORIA => "memoria.hex"
         )
         port map (
             clk => clk,
